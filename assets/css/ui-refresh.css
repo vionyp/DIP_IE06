@@ -198,3 +198,21 @@
 @media (max-width: 680px) {
     .auth-side img.mascot-animated { width: 96px; height: auto; }
 }
+
+/* ---------- News ticker: always scroll ----------
+   style.css stops the ticker when the computer's "reduce motion" setting is
+   on (Windows: Settings > Accessibility > Visual effects > Animation effects
+   OFF). The team chose to keep it scrolling anyway, so these rules undo that
+   fallback. It still pauses on mouse hover and keyboard focus. */
+@media (prefers-reduced-motion: reduce) {
+    .ticker-fade {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--ticker-fade), #000 calc(100% - var(--ticker-fade)), transparent);
+        mask-image: linear-gradient(to right, transparent, #000 var(--ticker-fade), #000 calc(100% - var(--ticker-fade)), transparent);
+    }
+    .ticker-track { width: max-content; animation: ticker-scroll var(--ticker-duration) linear infinite; }
+    .ticker-group { flex-wrap: nowrap; justify-content: space-around; width: auto; min-width: 100vw; padding: 9px 0; }
+    .ticker-group[aria-hidden="true"] { display: flex; }
+    .ticker-group li { white-space: nowrap; }
+}
+/* Keyboard users can pause the moving ticker too, not just mouse users. */
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
